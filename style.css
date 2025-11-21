@@ -1,0 +1,319 @@
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&display=swap'); /* Importa a fonte Quicksand do Google Fonts */
+
+* {
+    box-sizing: border-box; /* Garante que padding e border não aumentem o tamanho total do elemento */
+}
+
+:root {
+    --primary-color: #8ab4f8; /* Cor primária (azul claro) */
+    --secondary-color: #e8eaed; /* Cor secundária (cinza claro) */
+    --tertiary-color: #9aa0a6; /* Cor terciária (cinza médio) */
+    --bg-color: #202124; /* Cor de fundo (cinza escuro) */
+}
+
+body {
+    margin: 0; /* Remove a margem padrão do body */
+    background: var(--bg-color); /* Define a cor de fundo usando uma variável */
+    color: var(--secondary-color); /* Define a cor do texto padrão usando uma variável */
+    font-family: "Quicksand", sans-serif; /* Define a família da fonte */
+}
+
+/* ========================================================= */
+/* --- LANDING PAGE (index.html) --- */
+/* ========================================================= */
+
+/* 1. Reset e Centrado Vertical/Horizontal para a Landing Page */
+.landing-page-body {
+    height: 100vh; /* Ocupa a altura total da viewport */
+    margin: 0;
+    display: flex;
+    align-items: center; /* Centra verticalmente */
+    justify-content: center; /* Centra horizontalmente */
+    overflow-y: hidden; /* Evita scroll desnecessário */
+}
+
+/* 2. Estilo do Container (CORREÇÃO DE ALINHAMENTO) */
+.landing-container {
+    max-width: 800px;
+    padding: 3rem;
+    background-color: #2c2c2f; /* Fundo mais claro que o body, para destaque */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+    text-align: center; /* *** CORREÇÃO CHAVE: Centraliza o texto e o botão *** */
+}
+
+.landing-container h1 {
+    font-size: 4.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.explanation {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    color: var(--secondary-color);
+}
+
+/* 3. Estilo do Botão de Início */
+.start-button {
+    display: inline-block; /* Permite que seja centrado pelo text-align do pai */
+    padding: 1.2rem 3rem;
+    background-color: var(--primary-color);
+    color: var(--bg-color);
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 50px;
+    transition: all 0.3s;
+    font-size: 1.3rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.start-button:hover {
+    background-color: #6a95e0;
+    transform: translateY(-2px);
+}
+
+/* ========================================================= */
+/* --- ESTILOS DO CATÁLOGO/BUSCA (catalogo.html) --- */
+/* ========================================================= */
+
+header {
+    padding: 2rem 1rem; /* Espaçamento interno (2rem em cima/baixo, 1rem nos lados) */
+    display: flex; /* Habilita o layout flexbox */
+    align-items: center; /* Alinha os itens verticalmente ao centro */
+    justify-content: space-around; /* Distribui os itens com espaço ao redor */
+    border-bottom: 1px solid var(--tertiary-color); /* Linha divisória no cabeçalho */
+}
+
+header h1 {
+    color: var(--primary-color); /* Cor do título principal (VADEMÉCUM BRASIL) */
+    font-size: 2rem;
+    margin: 0;
+}
+
+.search-container {
+    display: flex;
+    gap: 1rem;
+}
+
+.search-container input {
+    padding: 0.75rem;
+    border: 1px solid var(--tertiary-color);
+    border-radius: 4px;
+    background-color: #303134; /* Fundo do input mais escuro */
+    color: var(--secondary-color);
+    font-size: 1rem;
+    width: 300px; /* Largura fixa para o input */
+}
+
+.search-container input::placeholder {
+    color: var(--tertiary-color);
+}
+
+button {
+    padding: 0.75rem 1.5rem;
+    background-color: var(--primary-color);
+    color: var(--bg-color); /* Texto escuro no botão claro */
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #6a95e0; /* Cor de hover */
+}
+
+main {
+    padding: 2rem 1rem;
+}
+
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Layout responsivo de grade */
+    gap: 20px; /* Espaçamento entre os cards */
+    max-width: 1200px;
+    margin: 0 auto; /* Centraliza o container de cards */
+}
+
+article {
+    background-color: #303134; /* Fundo do card */
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s, box-shadow 0.3s;
+    cursor: pointer;
+    max-height: 250px; /* Altura máxima para a vista resumida */
+    overflow: hidden;
+}
+
+article:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.7);
+}
+
+article h2 {
+    color: var(--primary-color);
+    font-size: 1.6rem;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+article p {
+    margin: 0.3rem 0;
+    font-size: 1rem;
+}
+
+article p strong {
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+article p.snippet {
+    font-size: 0.95rem;
+    color: var(--tertiary-color);
+    margin-top: 1rem;
+    line-height: 1.4;
+}
+
+.card-container .not-found {
+    grid-column: 1 / -1; /* Ocupa todas as colunas */
+    text-align: center;
+    font-size: 1.5rem;
+    color: #ffcc00; /* Um amarelo de alerta */
+    padding: 2rem;
+}
+
+/* --- ESTILOS PARA MOSTRAR/OCULTAR DETALHES --- */
+
+/* Esconde los detalles completos por defecto */
+.detalhes-completos {
+    display: none;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(138, 180, 248, 0.2); /* Linha divisória */
+}
+
+/* Esconde el mensaje 'Clique para ver detalhes' por defecto */
+.ver-mais {
+    display: block;
+    color: var(--primary-color);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
+/* Estilo do card quando está expandido (ao receber a classe 'expanded') */
+article.expanded {
+    max-height: none; /* Permite que o conteúdo cresça */
+    cursor: default; /* Remove o ícone de ponteiro */
+}
+
+/* Mostra os detalhes quando o card tem a classe 'expanded' */
+article.expanded .detalhes-completos {
+    display: block;
+}
+
+/* Esconde o texto 'Clique para ver detalhes' quando está expandido */
+article.expanded .ver-mais {
+    display: none;
+}
+
+/* Estilos internos para os detalhes */
+.detalhes-completos h3 {
+    color: var(--primary-color);
+    margin-top: 1rem;
+    margin-bottom: 0.3rem;
+}
+
+.anvisa-link {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.anvisa-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.classe-badge {
+    display: inline-block;
+    background-color: #3b5066; /* Fondo más oscuro y sutil */
+    color: var(--secondary-color);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-left: 10px;
+}
+
+/* ========================================================= */
+/* --- ESTILOS DO RODAPÉ (Footer) --- */
+/* ========================================================= */
+
+.footer {
+    background-color: #1a1a1c;
+    color: var(--tertiary-color);
+    padding: 1rem 0;
+    text-align: center;
+    border-top: 1px solid var(--tertiary-color);
+    margin-top: 2rem;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.footer-links a:hover {
+    text-decoration: underline;
+}
+
+/* ========================================================= */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    .search-container {
+        flex-direction: column;
+        width: 90%;
+        gap: 0.5rem;
+    }
+
+    .search-container input,
+    .search-container button {
+        width: 100%;
+    }
+    
+    .card-container {
+        grid-template-columns: 1fr; /* Una columna en pantallas pequeñas */
+        padding: 0 1rem; /* Adiciona espaçamento lateral */
+    }
+
+    article:hover { /* Estilos para o article em telas menores */
+        transform: none; /* Remove o efeito de escala ao passar o mouse */
+    }
+}
